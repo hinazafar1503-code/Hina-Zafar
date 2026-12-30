@@ -1,0 +1,868 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hina Zafar | Portfolio</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080b18;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+
+header {
+    background: #10162a;
+    padding: 20px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    color: white;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+nav ul a:hover {
+    color: #a78bfa;
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* HOME */
+
+#home {
+    min-height: 90vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 70px 10%;
+    gap: 40px;
+}
+
+.home-content {
+    max-width: 600px;
+}
+
+.home-content h3 {
+    color: #a78bfa;
+    font-size: 22px;
+}
+
+.home-content h1 {
+    font-size: 65px;
+    margin: 15px 0;
+}
+
+.home-content h2 {
+    color: #a78bfa;
+    font-size: 25px;
+}
+
+.home-content p {
+    color: #b5b5c5;
+    line-height: 1.8;
+    margin: 25px 0;
+}
+
+.btn {
+    display: inline-block;
+    background: #8055e8;
+    padding: 13px 23px;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    margin: 7px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #a78bfa;
+    transform: translateY(-5px);
+}
+
+.profile img {
+    width: 320px;
+    height: 430px;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 170px 170px 20px 20px;
+    border: 3px solid #a78bfa;
+    box-shadow: 0 0 35px #704bdb;
+}
+
+/* COMMON SECTIONS */
+
+section:not(#home) {
+    padding: 90px 10%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 50px;
+}
+
+.section-title span {
+    color: #a78bfa;
+}
+
+/* ABOUT */
+
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+}
+
+.about-image img {
+    width: 300px;
+    height: 400px;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 15px;
+    border: 2px solid #9b7bff;
+    box-shadow: 0 0 30px #704bdb55;
+}
+
+.about-content h3 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.about-content h4 {
+    color: #a78bfa;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: #b5b5c5;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+/* SKILLS */
+
+#skills {
+    background: #0d1224;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.skill-card {
+    background: #151c34;
+    padding: 35px 20px;
+    text-align: center;
+    border: 1px solid #302653;
+    border-radius: 12px;
+    transition: 0.4s;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    border-color: #a78bfa;
+    box-shadow: 0 0 25px #704bdb55;
+}
+
+.skill-card .icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    color: #bba6ff;
+    margin-bottom: 12px;
+}
+
+.skill-card p {
+    color: #b5b5c5;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* HOBBIES */
+
+.hobby-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.hobby-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background: #151c34;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #302653;
+    transition: 0.3s;
+}
+
+.hobby-card:hover {
+    transform: translateY(-6px);
+    border-color: #a78bfa;
+}
+
+.hobby-icon {
+    font-size: 32px;
+}
+
+.hobby-card h3 {
+    color: #bba6ff;
+    margin-bottom: 8px;
+}
+
+.hobby-card p {
+    color: #b5b5c5;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* PROJECTS */
+
+#projects {
+    background: #0d1224;
+}
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: #151c34;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #302653;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px #704bdb55;
+}
+
+.project-card h3 {
+    color: #bba6ff;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: #b5b5c5;
+    line-height: 1.7;
+}
+
+/* CONTACT */
+
+.contact-content {
+    text-align: center;
+}
+
+.contact-content p {
+    color: #b5b5c5;
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #10162a;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+}
+
+/* ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: 0.8s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+
+    .menu {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #10162a;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    #home {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .home-content h1 {
+        font-size: 45px;
+    }
+}
+
+@media(max-width: 550px) {
+
+    .skills-container,
+    .hobby-container,
+    .project-container {
+        grid-template-columns: 1fr;
+    }
+
+    .profile img {
+        width: 250px;
+        height: 330px;
+    }
+
+    .about-image img {
+        width: 250px;
+        height: 330px;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+<nav>
+
+<h2 class="logo">Hina Zafar<span>.</span></h2>
+
+<button class="menu" onclick="toggleMenu()">☰</button>
+
+<ul id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#hobbies">Interests</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+</header>
+
+
+<!-- HOME SECTION -->
+
+<section id="home">
+
+<div class="home-content reveal">
+
+<h3>Hello, Welcome to My Portfolio</h3>
+
+<h1>Hina Zafar</h1>
+
+<h2 id="typing">Digital Marketer</h2>
+
+<p>
+I am an aspiring web developer and digital marketer
+with a passion for creativity, technology and
+building meaningful digital experiences.
+
+I enjoy exploring new ideas, developing websites
+and helping businesses establish their online presence.
+</p>
+
+<a href="#projects" class="btn">View My Work</a>
+
+<a href="#contact" class="btn">Contact Me</a>
+
+</div>
+
+
+<div class="profile reveal">
+
+<img src="./hina.jpeg" alt="Hina Zafar">
+
+</div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+
+<h2 class="section-title">
+About <span>Me</span>
+</h2>
+
+<div class="about-container reveal">
+
+<div class="about-image">
+
+<img src="./hina.jpeg" alt="Hina Zafar">
+
+</div>
+
+<div class="about-content">
+
+<h3>Hina Zafar</h3>
+
+<h4>Aspiring Web Developer & Digital Marketer</h4>
+
+<p>
+I am an enthusiastic and creative individual with
+a strong interest in web development, digital
+marketing and visual communication. My journey
+in the digital world is driven by curiosity,
+continuous learning and a desire to transform
+ideas into meaningful digital solutions.
+</p>
+
+<p>
+I have developed skills in digital marketing,
+graphic designing, WordPress website development,
+and exploring e-commerce platforms such as
+Shopify, eBay and Etsy. I am particularly interested
+in helping small businesses and individuals
+establish their online presence through creative
+websites and effective digital strategies.
+</p>
+
+<p>
+Beyond technical skills, I enjoy reading books,
+writing blogs, selecting profitable niches and
+exploring free online certifications to expand
+my knowledge. I also enjoy building free websites
+for local shops and friends as a way to practise
+my skills and gain practical experience.
+</p>
+
+<p>
+My goal is to continuously grow professionally,
+learn emerging technologies and create digital
+work that combines creativity, functionality
+and real-world value.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SKILLS SECTION -->
+
+<section id="skills">
+
+<h2 class="section-title">
+My <span>Skills</span>
+</h2>
+
+<div class="skills-container">
+
+<div class="skill-card reveal">
+<div class="icon">📈</div>
+<h3>Digital Marketing</h3>
+<p>
+Understanding online promotion, content strategy,
+social media and digital growth.
+</p>
+</div>
+
+<div class="skill-card reveal">
+<div class="icon">🎨</div>
+<h3>Graphic Designing</h3>
+<p>
+Creating attractive visual content,
+designs and creative graphics.
+</p>
+</div>
+
+<div class="skill-card reveal">
+<div class="icon">💻</div>
+<h3>WordPress</h3>
+<p>
+Building and customizing websites
+using WordPress.
+</p>
+</div>
+
+<div class="skill-card reveal">
+<div class="icon">🛍️</div>
+<h3>Shopify</h3>
+<p>
+Exploring online stores, e-commerce
+and product management.
+</p>
+</div>
+
+<div class="skill-card reveal">
+<div class="icon">🛒</div>
+<h3>eBay</h3>
+<p>
+Learning marketplace operations,
+product research and listings.
+</p>
+</div>
+
+<div class="skill-card reveal">
+<div class="icon">🧵</div>
+<h3>Etsy</h3>
+<p>
+Exploring creative marketplaces,
+product listings and online selling.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- HOBBIES SECTION -->
+
+<section id="hobbies">
+
+<h2 class="section-title">
+Hobbies & <span>Interests</span>
+</h2>
+
+<div class="hobby-container">
+
+<div class="hobby-card reveal">
+<div class="hobby-icon">📚</div>
+<div>
+<h3>Book Reading</h3>
+<p>
+I enjoy reading books to gain knowledge,
+explore new perspectives and improve myself.
+</p>
+</div>
+</div>
+
+<div class="hobby-card reveal">
+<div class="hobby-icon">🏅</div>
+<div>
+<h3>Free Certifications</h3>
+<p>
+I enjoy exploring free online courses
+and earning certifications to improve
+my professional knowledge.
+</p>
+</div>
+</div>
+
+<div class="hobby-card reveal">
+<div class="hobby-icon">🌐</div>
+<div>
+<h3>Building Free Websites</h3>
+<p>
+I enjoy creating free websites for local
+shops and friends to practise my skills
+and help others build their online presence.
+</p>
+</div>
+</div>
+
+<div class="hobby-card reveal">
+<div class="hobby-icon">✍️</div>
+<div>
+<h3>Blog Writing</h3>
+<p>
+I enjoy writing informative blog content
+and exploring different topics.
+</p>
+</div>
+</div>
+
+<div class="hobby-card reveal">
+<div class="hobby-icon">🔍</div>
+<div>
+<h3>Niche Selection</h3>
+<p>
+I enjoy researching and selecting niches
+based on interests, audience needs
+and market opportunities.
+</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PROJECTS SECTION -->
+
+<section id="projects">
+
+<h2 class="section-title">
+My <span>Projects</span>
+</h2>
+
+<div class="project-container">
+
+<div class="project-card reveal">
+<h3>Website Development</h3>
+<p>
+Personal and practice websites built
+using WordPress and web technologies.
+</p>
+</div>
+
+<div class="project-card reveal">
+<h3>Graphic Designing</h3>
+<p>
+Creative graphics and visual content
+for digital platforms.
+</p>
+</div>
+
+<div class="project-card reveal">
+<h3>Blog Writing & SEO</h3>
+<p>
+Content writing, keyword research
+and niche-based content ideas.
+</p>
+</div>
+
+<div class="project-card reveal">
+<h3>Digital Marketing</h3>
+<p>
+Marketing strategies, social media
+content and online promotion.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+
+<section id="contact">
+
+<h2 class="section-title">
+Contact <span>Me</span>
+</h2>
+
+<div class="contact-content">
+
+<p>
+Have a project idea or want to connect?
+I would love to hear from you.
+</p>
+
+<a href="mailto:your-email@gmail.com" class="btn">
+Send Me an Email
+</a>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 Hina Zafar | All Rights Reserved
+</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// Mobile Navigation
+
+function toggleMenu() {
+
+    var menu = document.getElementById("navLinks");
+
+    menu.classList.toggle("active");
+
+}
+
+// Close mobile menu after clicking a link
+
+document.querySelectorAll("#navLinks a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        document.getElementById("navLinks").classList.remove("active");
+
+    });
+
+});
+
+
+// Typing Animation
+
+var words = [
+    "Digital Marketer",
+    "Web Developer",
+    "Creative Learner",
+    "WordPress Developer"
+];
+
+var wordIndex = 0;
+var letterIndex = 0;
+var deleting = false;
+
+var heading = document.getElementById("typing");
+
+function typeEffect() {
+
+    var word = words[wordIndex];
+
+    if (deleting) {
+        letterIndex--;
+    } else {
+        letterIndex++;
+    }
+
+    heading.innerHTML = word.substring(0, letterIndex);
+
+    if (!deleting && letterIndex === word.length) {
+
+        deleting = true;
+
+        setTimeout(typeEffect, 1200);
+
+        return;
+    }
+
+    if (deleting && letterIndex === 0) {
+
+        deleting = false;
+
+        wordIndex++;
+
+        if (wordIndex >= words.length) {
+            wordIndex = 0;
+        }
+
+    }
+
+    setTimeout(typeEffect, deleting ? 50 : 100);
+
+}
+
+typeEffect();
+
+
+// Scroll Reveal Animation
+
+var observer = new IntersectionObserver(function(entries) {
+
+    entries.forEach(function(entry) {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, { threshold: 0.15 });
+
+
+document.querySelectorAll(".reveal").forEach(function(element) {
+
+    observer.observe(element);
+
+});
+
+</script>
+
+</body>
+</html>
